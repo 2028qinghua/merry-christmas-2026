@@ -2471,24 +2471,6 @@ void main() {
 </script>
   <!-- 八秒后树的脚本还没跑起来，就提示换浏览器 -->
   <script>setTimeout(function(){var t=document.querySelector("xmas-tree");if(t&&!(window.customElements&&customElements.get("xmas-tree")))t.setAttribute("data-fallback","")},8000)</script>
-<script>
-/* 无按键版：隐藏所有按钮，第一次触摸屏幕时自动打开背景音乐 */
-(function(){
-  var started = false;
-  function start(){
-    if (started) return;
-    var b = document.querySelector('xmas-tree [data-action="music"]') || document.querySelector('[data-action="music"]');
-    if (!b) return;
-    started = true;
-    if (b.getAttribute('aria-pressed') !== 'true') b.click();
-    document.removeEventListener('pointerup', start, true);
-    document.removeEventListener('touchend', start, true);
-    document.removeEventListener('keydown', start, true);
-  }
-  document.addEventListener('pointerup', start, true);
-  document.addEventListener('touchend', start, true);
-  document.addEventListener('keydown', start, true);
-})();
-</script>
+
 </body>
 </html>
